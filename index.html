@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Posyandu Digital (Revisi Akhir Lengkap)</title>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+<style>
+/* ============================
+   CSS HALAMAN 1 (REVISI)
+============================ */
+body {
+  font-family: Calibri, "Times New Roman", serif;
+  background: #f4f7fb;
+  margin: 0;
+  padding: 20px;
+  color: #111;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 100%; 
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.left {
+  width: 60%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  padding: 10px 0;
+}
+
+.left h2 {
+  font-family: Calibri, "Times New Roman", serif;
+  font-size: 16pt;
+  font-weight: bold;
+  margin-bottom: 15px;
+  margin-left: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed;
+}
+
+th, td {
+  border: 1px solid #777;
+  padding: 3px;
+  text-align: center;
+}
+
+/* Kolom data dibuat merata (12 kolom) */
+th:nth-child(n+2), td:nth-child(n+2) {
+  width: auto;
+}
+
+th {
+  background: #f5eacb;
+  font-weight: bold;
+}
+
+/* REVISI: Styling untuk input di sel tabel Halaman 1 */
+.table-input-text,
+.table-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  padding: 3px;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: center;
+  margin: 0;
+  display: block;
+}
+
+/* REVISI: Styling khusus untuk textarea */
+.table-textarea {
+  min-height: 25px; 
+  resize: vertical;
+  text-align: left;
+}
+
+/* REVISI: Hapus padding default sel yang berisi input/textarea untuk Halaman 1 */
+.left td.cell-input,
+.left td.cell-textarea {
+    padding: 0; 
+}
+
+
+.yellow {background: #fff8d1;}
+.red {background: #ffe0e0;}
+
+.footer-note {
+  font-size: 12px;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.langkah {
+  display: none;
+}
+
+.right {
+  width: 40%;
+  height: auto;
+  border: 2px solid #555;
+  border-radius: 8px;
+  padding: 15px;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+.logo-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 15px;
+}
+
+.logo-row img:nth-child(1) { height: 70px; }
+.logo-row img:nth-child(2) { height: 45px; }
+
+.right h5 {
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 5px 0 3px 0;
+  text-transform: uppercase;
+}
+
+.posyandu {
+  font-size: 14px;
+  font-weight: bold;
+  text-align: left;
+  padding-left: 10px;
+  margin-bottom: 10px;
+}
+
+.tahun {
+  text-align: center;
+  font-size: 13px;
+  font-weight: normal;
+  margin-bottom: 15px;
+}
+
+.data-section {
+  font-size: 14px;
+  line-height: 2.0;
+}
+
+.field {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+}
+
+.field span {
+  display: inline-block;
+  width: 180px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+input[type="text"] {
+  border: none;
+  border-bottom: 1px dotted #333;
+  width: 100%;
+  font-size: 14px;
+  font-family: Calibri, "Times New Roman", serif;
+  outline: none;
+  background: transparent;
+  flex-grow: 1;
+}
+
+.right .posyandu input,
+.right .tahun input {
+    width: 150px;
+    text-align: center;
+}
+
+.toolbar {
+  text-align: center;
+  margin-top: 20px;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover { background: #005fc1; }
+
+.hide-on-export {
+  display: inline-block;
+}
+
+/* PAGE BREAK UNTUK HALAMAN 2 */
+.page-break {
+  page-break-before: always;
+}
+
+/* ============================
+   CETAK (REVISI: LANDSCAPE)
+============================ */
+@page {
+  size: A4 landscape;
+  margin: 1.5cm;
+}
+
+@media print {
+  body {
+    background: white;
+    padding: 0;
+    max-width: none;
+  }
+  .toolbar, 
+  .hide-on-export,
+  .second-page > div[style*="text-align:right"] { 
+    display: none !important; 
+  }
+  * {-webkit-print-color-adjust: exact; print-color-adjust: exact;}
+
+  .container {
+    width: 100%;
+    box-shadow: none;
+    padding: 0;
+  }
+  
+  /* Halaman 1 - Print Styling */
+  .left th, .left td { padding: 1px 2px; }
+  .table-input-text, .table-textarea { padding: 1px; font-size: 11px; min-height: 18px; }
+
+  /* Halaman 2 - Print Styling */
+  .second-page {
+    padding: 0;
+    margin-top: 0;
+  }
+  .second-page table {
+    font-size: 9px;
+  }
+  .second-page th,
+  .second-page td {
+    padding: 1px 2px;
+  }
+  .second-page td input[type=text],
+  .second-page td .table-textarea {
+    padding: 0;
+    font-size: 9px;
+    min-height: 16px;
+    text-align: center;
+  }
+  .second-page td:first-child {
+      text-align: left !important;
+  }
+}
+
+/* ============================
+   CSS HALAMAN 2 (ASLI)
+============================ */
+.second-page {
+  background: #fafafa;
+  padding: 20px;
+  margin-top: 30px;
+  font-family: Arial, sans-serif;
+}
+
+.second-page h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.second-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  table-layout: fixed;
+}
+
+.second-page th,
+.second-page td {
+  border: 1px solid #555;
+  padding: 3px 4px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.second-page th {
+  background-color: #f2e1d0;
+  text-align: center;
+}
+.second-page #inputHeader1 th,
+.second-page #inputHeader2 th {
+    padding: 3px;
+}
+.second-page #inputHeader2 th {
+    background-color: #fff;
+}
+
+
+.section-header { background-color: #f9d69d; font-weight: bold; }
+.yellow { background-color: #fff5b1; }
+.health { background-color: #e9e9f5; }
+.tbc { background-color: #d5f5d5; }
+.penyuluhan { background-color: #dbe9ff; }
+.rujukan { background-color: #f8bfbf; }
+
+.second-page td input[type=text],
+.second-page td .table-textarea {
+  width: 100%;
+  border: none;
+  padding: 3px;
+  background: transparent;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: inherit;
+  margin: 0;
+  display: block;
+  min-height: 25px;
+  resize: none; 
+}
+
+.second-page td .table-textarea {
+  text-align: left; 
+  resize: vertical; 
+}
+
+.second-page #inputHeader1 input[type=text],
+.second-page #inputHeader2 input[type=text] {
+    text-align: center;
+    resize: none;
+}
+
+/* REVISI: Hapus padding default sel yang berisi input/textarea untuk Halaman 2 */
+.second-page td:not(:first-child) {
+    padding: 0; 
+}
+
+
+.plot-section td:first-child {
+  text-align: left;
+  vertical-align: top;
+  background-color: #fff8d4;
+  font-weight: bold;
+}
+
+.plot-section ul {
+  margin: 4px 0 4px 15px;
+  padding: 0;
+  list-style-type: disc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+
+  <div class="left">
+    <h2>PELAYANAN KESEHATAN</h2>
+
+    <table>
+      <tr>
+        <th rowspan="3" style="width:250px;">JENIS PELAYANAN</th>
+        <th colspan="12">WAKTU POSYANDU</th>
+      </tr>
+      <tr> 
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+        <th><input type="text" class="table-input-text" placeholder="Bln/Tgl"></th>
+      </tr>
+      <tr> 
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+        <th><input type="text" class="table-input-text" placeholder="Tahun"></th>
+      </tr>
+
+      <tr><td>Imunisasi</td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+      </tr>
+
+      <tr><td>Vitamin A</td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+      </tr>
+
+      <tr><td>Obat Cacing</td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+      </tr>
+
+      <tr><td>Patuh Konsumsi MT / Pangan Lokal untuk Pemulihan (Y/T)</td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+        <td class="cell-input"><input type="text" class="table-input-text"></td>
+      </tr>
+
+      <tr class="yellow"><td>Penyuluhan*</td>
+        <td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td>
+        <td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td>
+      </tr>
+
+      <tr><td>Topik Penyuluhan</td>
+        <td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td>
+        <td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td>
+      </tr>
+
+      <tr class="red"><td>Rujukan*</td>
+        <td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td>
+        <td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td><td class="cell-textarea"><textarea class="table-textarea"></textarea></td>
+      </tr>
+    </table>
+
+    <div class="footer-note">
+      *Penyuluhan : tema edukasi yang diberikan<br>
+      *Rujukan : rujuk puskesmas atau pustu bila ada indikasi risiko hasil pemeriksaan dan skrining
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="logo-row">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.TUJrbp0w5IxU29whaa__jwHaEj?pid=Api&P=0&h=180" alt="Logo Kemenkes">
+      <img src="https://desatepus.gunungkidulkab.go.id/assets/files/artikel/sedang_1749699340Logo%20baru%20Posyandu_2.jpg" alt="Logo Posyandu">
+    </div>
+
+        <h5 align="center">KARTU BANTU PEMERIKSAAN BAYI, BALITA, DAN APRAS</h5>
+
+        <div align="center" class="posyandu">
+            Posyandu <input type="text">
+        </div>
+
+        <div align="center" class="tahun">
+            Tahun <input type="text">
+        </div>
+
+        <br>
+
+    <div class="data-section">
+      <div class="field"><span>Nama Bayi/Balita :</span><input type="text"></div>
+      <div class="field"><span>Alamat :</span><input type="text"></div>
+      <div class="field"><span>NIK :</span><input type="text"></div>
+      <div class="field"><span>Nama Ayah/Ibu :</span><input type="text"></div>
+      <div class="field"><span>Tanggal Lahir :</span><input type="text"></div>
+      <div class="field"><span>Jenis Kelamin :</span><input type="text"></div>
+      <div class="field"><span>Panjang Badan Lahir :</span><input type="text"></div>
+      <div class="field"><span>Berat Badan Lahir :</span><input type="text"></div>
+      <div class="field"><span>No. HP :</span><input type="text"></div>
+      <div class="field"><span>Dusun/RT/RW :</span><input type="text"></div>
+      <div class="field"><span>Desa/Kelurahan/Negeri :</span><input type="text"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <button class="hide-on-export" onclick="cetakPDFHalaman1()">📄 Cetak / Simpan PDF Halaman 1 & 2</button>
+  <button class="hide-on-export" onclick="simpanGambar()">🖼️ Simpan sebagai Gambar (PNG Gabungan)</button>
+</div>
+
+<div class="page-break"></div>
+
+<div class="second-page">
+
+<h2>Pemeriksaan Rutin Posyandu</h2>
+
+<div style="text-align:right; margin-bottom:10px;">
+  <button class="hide-on-export" onclick="downloadCSV()">💾 Simpan ke Excel (CSV)</button>
+  <button class="hide-on-export" onclick="downloadPDF()">📄 Simpan Tabel ke PDF</button>
+</div>
+
+<table id="pemeriksaanTable">
+  <thead>
+    <tr>
+      <th rowspan="3" style="width:25%;">Jenis Pemeriksaan</th>
+      <th colspan="12">Waktu Posyandu (Bulan ke-)</th>
+    </tr>
+    <tr id="inputHeader1"></tr>
+    <tr id="inputHeader2"></tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+// ===================================
+// FUNGSI UTAMA UNTUK MENGONTROL TOMBOL (TIDAK BERUBAH)
+// ===================================
+function toggleButtons(hide) {
+    const buttons = document.querySelectorAll('.hide-on-export');
+    buttons.forEach(button => {
+        button.style.display = hide ? 'none' : 'inline-block';
+    });
+    const secondPageToolbar = document.querySelector('.second-page > div[style*="text-align:right"]');
+    if (secondPageToolbar) {
+      secondPageToolbar.style.display = hide ? 'none' : 'block';
+    }
+    const firstPageToolbar = document.querySelector('.toolbar');
+    if (firstPageToolbar) {
+      firstPageToolbar.style.display = hide ? 'none' : 'block';
+    }
+}
+
+// ===================================
+// FUNGSI Halaman 1: CETAK/SIMPAN PDF (Menggunakan window.print)
+// ===================================
+function cetakPDFHalaman1() {
+    toggleButtons(true);
+    window.print();
+    setTimeout(() => {
+        toggleButtons(false); 
+    }, 100); 
+}
+
+// ===================================
+// FUNGSI Halaman 1 & 2: SIMPAN GAMBAR (PNG Gabungan) (TIDAK BERUBAH)
+// ===================================
+async function simpanGambar(){
+  toggleButtons(true);
+
+  const content1 = document.getElementById("content");
+  const content2 = document.querySelector(".second-page");
+
+  const combinedContent = document.createElement('div');
+  combinedContent.style.display = 'flex';
+  combinedContent.style.flexDirection = 'column';
+  combinedContent.style.background = '#f4f7fb';
+  
+  combinedContent.appendChild(content1.cloneNode(true));
+  combinedContent.appendChild(content2.cloneNode(true));
+
+  combinedContent.style.position = 'absolute';
+  combinedContent.style.left = '0';
+  combinedContent.style.top = '0';
+  combinedContent.style.width = content1.offsetWidth + 'px'; 
+  document.body.appendChild(combinedContent);
+
+  await html2canvas(combinedContent, {scale:2, useCORS:true}).then(canvas=>{
+    const link = document.createElement("a");
+    link.download = "Blangko_Posyandu_Gabungan.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    
+    document.body.removeChild(combinedContent);
+
+    toggleButtons(false);
+  }).catch(error => {
+    console.error("Gagal menyimpan gambar:", error);
+    toggleButtons(false);
+  });
+}
+
+
+// ===================================
+// LOGIKA ISI TABEL HALAMAN 2 (REVISI PENTING DI SINI)
+// ===================================
+
+const NUM_MONTHS = 12;
+
+// === Header input otomatis (TIDAK BERUBAH) ===
+const inputHeader1 = document.getElementById("inputHeader1");
+const inputHeader2 = document.getElementById("inputHeader2");
+
+inputHeader1.innerHTML = '';
+inputHeader2.innerHTML = '';
+
+for (let i = 1; i <= NUM_MONTHS; i++) {
+  // Baris input 1 (Bulan ke-)
+  const th1 = document.createElement("th");
+  th1.innerHTML = `<input type="text" value="Bulan ke-${i}" style="width:100%; text-align:center; padding:0; background-color:#f5eacb;">`; 
+  th1.style.padding = "3px";
+  inputHeader1.appendChild(th1);
+
+  // Baris input 2 (Tanggal/Data Tambahan)
+  const th2 = document.createElement("th");
+  th2.innerHTML = `<input type="text" placeholder="Tgl/Data" style="width:100%; text-align:center; padding:0;">`;
+  th2.style.padding = "3px";
+  th2.style.backgroundColor = "#fff"; 
+  inputHeader2.appendChild(th2);
+}
+
+// REVISI: Semua inputType diubah menjadi "textarea"
+const sections = [
+  { type: "section", text: "Skrining Penimbangan dan Pengukuran" },
+  { type: "yellow", text: "BB (kg)", inputType: "textarea" }, // Diubah
+  { type: "yellow", text: "Panjang / Tinggi Badan (cm)", inputType: "textarea" }, // Diubah
+  { type: "yellow", text: "Lingkar Kepala (cm)", inputType: "textarea" }, // Diubah
+  { type: "yellow", text: "LILA (cm)", inputType: "textarea" }, // Diubah
+
+  { type: "plot-section", id: "ploting" }, // Akan menggunakan textarea
+
+  { type: "section", text: "Pelayanan Kesehatan (Jawab Y/T)" },
+  { type: "health", text: "ASI Eksklusif", inputType: "textarea" }, // Diubah
+  { type: "health", text: "MP ASI (Komposisi, jenis sesuai umur)", inputType: "textarea" }, // Diubah
+
+  { type: "section", text: "Skrining Gejala TBC (Y/T)" },
+  { type: "tbc", text: "Batuk terus menerus", inputType: "textarea" }, // Diubah
+  { type: "tbc", text: "Demam > 2 minggu", inputType: "textarea" }, // Diubah
+  { type: "tbc", text: "BB tidak naik/turun 2 bulan berturut-turut", inputType: "textarea" }, // Diubah
+  { type: "tbc", text: "Kontak erat pasien TBC", inputType: "textarea" }, // Diubah
+
+  { type: "section", text: "Penyuluhan" },
+  { type: "penyuluhan", text: "Topik Penyuluhan", inputType: "textarea" }, 
+  
+  { type: "section", text: "Rujukan" },
+  { type: "rujukan", text: "Rujukan", inputType: "textarea" },
+];
+
+const tbody = document.getElementById("tableBody");
+tbody.innerHTML = '';
+
+// REVISI: Fungsi helper untuk membuat kolom input. Sekarang defaultnya adalah TEXTAREA
+const createInputColumns = (isTextarea = true) => {
+    let columns = '';
+    const inputElement = '<textarea class="table-textarea"></textarea>';
+    for (let i = 0; i < NUM_MONTHS; i++) {
+        // Tambahkan class cell-textarea langsung ke <td>
+        columns += `<td class="cell-textarea">${inputElement}</td>`;
+    }
+    return columns;
+};
+
+
+sections.forEach((item) => {
+  const tr = document.createElement("tr");
+
+  if (item.type === "section") {
+    tr.className = "section-header";
+    const td = document.createElement("td");
+    td.colSpan = NUM_MONTHS + 1;
+    td.textContent = item.text;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+  else if (item.type === "plot-section") {
+    // Bagian Plotting
+    const plotBBU = `
+      <tr class="plot-section">
+        <td>
+          Ploting Penimbangan (BB/U)
+          <ul>
+            <li>BB tidak naik (T)</li>
+            <li>Berat badan naik tidak adekuat</li>
+            <li>Berat badan tetap</li>
+            <li>Berat badan turun</li>
+          </ul>
+        </td>
+        ${createInputColumns()}
+      </tr>
+    `;
+    const plotBBU2 = `
+      <tr class="plot-section">
+        <td>
+          Ploting Penimbangan (BB/U)
+          <ul>
+            <li>BB kurang (BGM), < -3SD s.d < -2SD</li>
+            <li>BB normal, naik (N), -2SD s.d +1SD</li>
+            <li>BB lebih (di atas garis oranye), > +1SD</li>
+          </ul>
+        </td>
+        ${createInputColumns()}
+      </tr>
+    `;
+    const plotTBU = `
+      <tr class="plot-section">
+        <td>
+          Ploting Pengukuran TB (PB/U atau TB/U)
+          <ul>
+            <li>Pendek, < -2 SD</li>
+            <li>Normal, -2 SD s.d +3 SD</li>
+            <li>Tinggi, > +3 SD</li>
+          </ul>
+        </td>
+        ${createInputColumns()}
+      </tr>
+    `;
+    const plotBBTB = `
+      <tr class="plot-section">
+        <td>
+          Ploting Penimbangan Pengukuran (BB/PB atau BB/TB)
+          <ul>
+            <li>Gizi buruk, < -3 SD</li>
+            <li>Gizi kurang, -3 SD s.d < -2 SD</li>
+            <li>Gizi Baik, -2 SD s.d +1 SD</li>
+            <li>Risiko Gizi Lebih, > +1 SD s.d +2 SD</li>
+            <li>Gizi Lebih, > +2 SD s.d +3 SD</li>
+            <li>Obesitas, > +3 SD</li>
+          </ul>
+        </td>
+        ${createInputColumns()}
+      </tr>
+    `;
+    const plotLK = `
+      <tr class="plot-section">
+        <td>
+          Ploting Lingkar Kepala
+          <ul>
+            <li>Melebihi normal, > +2SD</li>
+            <li>Normal, -2SD s.d +2SD</li>
+            <li>Kurang dari Normal, < -2SD</li>
+          </ul>
+        </td>
+        ${createInputColumns()}
+      </tr>
+    `;
+    
+    tbody.insertAdjacentHTML('beforeend', plotBBU);
+    tbody.insertAdjacentHTML('beforeend', plotBBU2);
+    tbody.insertAdjacentHTML('beforeend', plotTBU);
+    tbody.insertAdjacentHTML('beforeend', plotBBTB);
+    tbody.insertAdjacentHTML('beforeend', plotLK);
+  }
+  else {
+    tr.className = item.type;
+
+    const td = document.createElement("td");
+    td.textContent = item.text;
+    tr.appendChild(td);
+
+    // Loop 12 kali untuk kolom data, selalu menggunakan textarea
+    for (let i = 1; i <= NUM_MONTHS; i++) {
+      const td2 = document.createElement("td");
+      // Class harus selalu cell-textarea untuk styling CSS
+      td2.classList.add("cell-textarea"); 
+      
+      const textarea = document.createElement("textarea");
+      textarea.className = "table-textarea";
+      td2.appendChild(textarea);
+      
+      tr.appendChild(td2);
+    }
+    tbody.appendChild(tr);
+  }
+});
+
+// ===================================
+// FUNGSI Halaman 2: SIMPAN EXCEL (CSV) (TIDAK BERUBAH)
+// ===================================
+function downloadCSV() {
+  const table = document.getElementById("pemeriksaanTable");
+  const rows = table.querySelectorAll("tr");
+  const csv = [];
+
+  rows.forEach(row => {
+    const cols = row.querySelectorAll("th, td");
+    const data = [];
+    cols.forEach(col => {
+      let cellValue;
+      const input = col.querySelector("input[type=text]");
+      const textarea = col.querySelector("textarea");
+      
+      if (input) {
+          cellValue = input.value;
+      } else if (textarea) {
+          cellValue = textarea.value; // Nilai dari textarea (termasuk enter)
+      } else {
+          cellValue = col.innerText;
+      }
+
+      if (col.querySelector('ul')) {
+        const listItems = Array.from(col.querySelectorAll('li')).map(li => li.innerText.trim());
+        cellValue = cellValue + " (" + listItems.join('; ') + ")";
+      }
+      
+      cellValue = cellValue.replace(/\s+/g, ' ').trim();
+
+      data.push('"' + cellValue.replace(/"/g, '""') + '"');
+    });
+    csv.push(data.join(","));
+  });
+
+  const blob = new Blob([csv.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "pemeriksaan_posyandu_12_bulan.csv";
+  link.click();
+}
+
+// ===================================
+// FUNGSI Halaman 2: SIMPAN PDF (jsPDF + html2canvas) (TIDAK BERUBAH)
+// ===================================
+async function downloadPDF() {
+  toggleButtons(true);
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('l', 'pt', 'a4');
+  const table = document.getElementById("pemeriksaanTable");
+
+  const contentToCapture = document.createElement('div');
+  contentToCapture.style.width = table.offsetWidth + 'px';
+  contentToCapture.appendChild(table.cloneNode(true));
+  contentToCapture.style.position = 'absolute';
+  contentToCapture.style.left = '-9999px';
+  document.body.appendChild(contentToCapture);
+
+  const canvas = await html2canvas(contentToCapture, { scale: 1.5 }); 
+  document.body.removeChild(contentToCapture);
+
+  const imgData = canvas.toDataURL('image/png');
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const margin = 20;
+  const imgWidth = pageWidth - margin * 2;
+  const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+  let position = 20;
+
+  if (imgHeight < pageHeight - 40) {
+    doc.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight);
+  } else {
+    let tempCanvas = document.createElement('canvas');
+    let tempCtx = tempCanvas.getContext('2d');
+    tempCanvas.width = canvas.width;
+
+    let currentY = 0;
+    let pageNum = 0;
+    const maxPrintHeight = pageHeight - 40; 
+    const maxCanvasChunkHeight = maxPrintHeight * (canvas.height / imgHeight);
+
+    while (currentY < canvas.height) {
+        let chunkHeight = Math.min(canvas.height - currentY, maxCanvasChunkHeight);
+        
+        if (pageNum > 0) {
+            doc.addPage();
+        }
+        
+        tempCanvas.height = chunkHeight;
+        tempCtx.drawImage(canvas, 0, currentY, canvas.width, chunkHeight, 0, 0, canvas.width, chunkHeight);
+        
+        let currentImgData = tempCanvas.toDataURL('image/png');
+        let currentImgHeight = (chunkHeight * imgWidth) / canvas.width;
+        
+        doc.addImage(currentImgData, 'PNG', margin, position, imgWidth, currentImgHeight);
+        
+        currentY += chunkHeight;
+        pageNum++;
+    }
+  }
+
+  doc.save('pemeriksaan_posyandu_12_bulan_landscape.pdf');
+
+  toggleButtons(false);
+}
+</script>
+
+</div>
+
+</body>
+</html>
